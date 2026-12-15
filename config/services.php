@@ -41,4 +41,12 @@ return [
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'cpsu_one' => [
+        'frame_ancestors' => env('CPSU_ONE_FRAME_ANCESTORS'),
+        // `?:` (not env's default) so an empty CPSU_ONE_URL= in .env still means CPSU ONE's real address.
+        'url' => env('CPSU_ONE_URL') ?: 'https://one.cpsu.edu.ph',
+        'code' => env('CPSU_ONE_SYSTEM_CODE'),
+        'public_key' => env('CPSU_ONE_PUBLIC_KEY'), // optional override; normally left empty
+    ],
+
 ];

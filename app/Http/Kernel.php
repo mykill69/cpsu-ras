@@ -38,6 +38,8 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\CheckMaintenanceMode::class,
             \App\Http\Middleware\EnsureUserIsActive::class,
+            \App\Http\Middleware\AllowCpsuOneFrame::class,
+            \App\Http\Middleware\ForwardCpsuOneLogin::class,
         ],
 
         'api' => [
