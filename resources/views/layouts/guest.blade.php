@@ -14,7 +14,7 @@
             <a href="{{ url('/') }}" class="mb-8 flex items-center gap-3">
                 <x-application-logo class="h-11 w-11" />
                 <span class="leading-tight">
-                    <span class="block font-serif text-lg font-semibold text-primary-900">CPSU Records</span>
+                    <span class="block text-lg font-bold tracking-tight text-primary-900">CPSU Records</span>
                     <span class="block text-xs text-gray-500">Archive System</span>
                 </span>
             </a>

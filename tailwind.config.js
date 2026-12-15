@@ -23,8 +23,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"IBM Plex Sans"', ...defaultTheme.fontFamily.sans],
-                serif: ['"Source Serif 4"', 'Georgia', ...defaultTheme.fontFamily.serif],
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
                 mono: ['"IBM Plex Mono"', ...defaultTheme.fontFamily.mono],
             },
             colors: {

@@ -10,7 +10,7 @@
 
         <a href="{{ route('dashboard') }}" class="flex items-center gap-2 lg:hidden">
             <img src="{{ asset('images/cpsu-logo.png') }}" alt="" class="h-7 w-7" width="28" height="28">
-            <span class="font-serif text-[15px] font-semibold text-primary-900">CPSU Records</span>
+            <span class="text-[15px] font-bold tracking-tight text-primary-900">CPSU Records</span>
         </a>
 
         <p class="hidden min-w-0 truncate text-sm text-gray-500 lg:block">

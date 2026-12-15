@@ -1,10 +1,9 @@
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
-@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/ibm-plex-mono/500.css';
-@import '@fontsource/source-serif-4/600.css';
-@import '@fontsource/source-serif-4/700.css';
 
 @tailwind base;
 @tailwind components;
@@ -18,7 +17,7 @@
  *   control height 36px (sm 32px) · table rows ~44px
  * Colour: CPSU forest green (primary-*) for structure and actions,
  *   gold (gold-*) only as an accent: active nav, highlights, focus.
- * Type: IBM Plex Sans throughout; Source Serif 4 for page titles only.
+ * Type: Plus Jakarta Sans throughout (bold, tight-tracked headings).
  */
 
 @layer base {
@@ -55,7 +54,7 @@
     }
 
     .page-title {
-        @apply font-serif text-[22px] font-semibold leading-tight tracking-tight text-primary-950 sm:text-2xl;
+        @apply text-[22px] font-bold leading-tight tracking-[-0.02em] text-primary-950 sm:text-2xl;
     }
 
     .page-subtitle {

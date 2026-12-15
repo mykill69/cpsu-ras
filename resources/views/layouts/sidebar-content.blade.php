@@ -39,7 +39,7 @@
     <a href="{{ route('dashboard') }}" class="flex h-[45px] shrink-0 items-center gap-2.5 border-b border-white/10 px-4">
         <img src="{{ asset('images/cpsu-logo.png') }}" alt="" class="h-8 w-8 shrink-0 rounded-full bg-white/90 p-px" width="32" height="32">
         <span class="min-w-0 leading-tight">
-            <span class="block font-serif text-base font-semibold text-white">CPSU Records</span>
+            <span class="block text-base font-bold tracking-tight text-white">CPSU Records</span>
             <span class="block text-[11px] text-gold-300/90">Records Archive System</span>
         </span>
     </a>

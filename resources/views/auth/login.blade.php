@@ -45,7 +45,7 @@
 
             <div class="max-w-md">
                 <p class="eyebrow !text-gold-400">Records Archive System</p>
-                <h1 class="mt-4 font-serif text-[40px] font-semibold leading-[1.1] text-white">
+                <h1 class="mt-4 text-[40px] font-bold tracking-tight leading-[1.1] text-white">
                     Every record,<br>filed where you can find it.
                 </h1>
                 <p class="mt-5 text-[15px] leading-relaxed text-primary-200">
@@ -76,12 +76,12 @@
                 <div class="mb-8 flex items-center gap-3 lg:hidden">
                     <img src="{{ asset('images/cpsu-logo.png') }}" alt="" class="h-11 w-11" width="44" height="44">
                     <p class="leading-tight">
-                        <span class="block font-serif text-lg font-semibold text-primary-900">CPSU Records</span>
+                        <span class="block text-lg font-bold tracking-tight text-primary-900">CPSU Records</span>
                         <span class="block text-xs text-gray-500">Archive System</span>
                     </p>
                 </div>
 
-                <h2 class="font-serif text-[28px] font-semibold text-primary-900">Sign in</h2>
+                <h2 class="text-[28px] font-bold tracking-tight text-primary-900">Sign in</h2>
                 <p class="mt-1.5 text-sm text-gray-500">Use your university-issued account.</p>
 
                 @if (session('status'))
