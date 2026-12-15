@@ -2,180 +2,88 @@
 
 @section('title', 'Activity Logs')
 
-@push('styles')
-<style>
-    .stat-card {
-        transition: all 0.3s ease;
-    }
-    .stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-</style>
-@endpush
-
 @section('content')
-    <div x-data="activityLogManager()" x-init="init()" class="space-y-6">
-        <!-- Header Card -->
-        <div class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden">
-            <div class="p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div class="flex items-center gap-4">
-                        <div class="hidden sm:flex items-center justify-center w-12 h-12 rounded-xl bg-primary-50 text-primary-700 ring-1 ring-primary-100 flex-shrink-0">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-primary-900">Activity Logs</h1>
-                            <p class="text-sm text-primary-500 mt-1">Monitor and track all system activities</p>
-                        </div>
-                    </div>
-
-                    @if(auth()->user()->canManageUsers())
-                    <button @click="clearAllLogs()"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-50 hover:bg-red-100 border border-red-200 rounded-xl text-sm font-semibold text-red-700 transition-all duration-200 whitespace-nowrap">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                        Clear All Logs
+@php
+    $logStats = [
+        ['label' => 'Total activities', 'value' => $stats['total'], 'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2', 'gold' => false],
+        ['label' => 'Today', 'value' => $stats['today'], 'icon' => 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', 'gold' => true],
+        ['label' => 'Last 7 days', 'value' => $stats['week'], 'icon' => 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z', 'gold' => false],
+        ['label' => 'Last 30 days', 'value' => $stats['month'], 'icon' => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z', 'gold' => false],
+        ['label' => 'Active users', 'value' => $stats['users'], 'icon' => 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z', 'gold' => false],
+    ];
+@endphp
+    <div x-data="activityLogManager()" x-init="init()" class="page">
+        <x-page-header title="Activity Logs" subtitle="Every upload, change and sign-in, with who did it and when.">
+            @if (auth()->user()->canManageUsers())
+                <x-slot:actions>
+                    <button type="button" @click="clearAllLogs()" class="btn-secondary text-red-700 hover:border-red-300 hover:bg-red-50">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        Clear all logs
                     </button>
-                    @endif
-                </div>
-            </div>
+                </x-slot:actions>
+            @endif
+        </x-page-header>
 
-            <!-- Statistics Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 px-5 sm:px-6 pb-6">
-                <div class="stat-card bg-primary-50 rounded-xl p-4">
-                    <div class="flex items-center justify-between">
-                        <div class="min-w-0">
-                            <p class="text-xs font-medium text-primary-500 truncate">Total Activities</p>
-                            <p class="text-2xl font-bold text-primary-900 mt-1">{{ $stats['total'] }}</p>
-                        </div>
-                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 ml-3">
-                            <svg class="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                            </svg>
-                        </div>
+        <section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label="Activity figures">
+            @foreach ($logStats as $s)
+                <div class="stat flex items-start gap-3">
+                    <span class="stat-icon {{ $s['gold'] ? 'bg-gold-50 text-gold-700 ring-gold-200' : '' }}">
+                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $s['icon'] }}" /></svg>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="stat-label truncate">{{ $s['label'] }}</p>
+                        <p class="stat-value">{{ number_format($s['value']) }}</p>
                     </div>
                 </div>
-                <div class="stat-card bg-gold-50 rounded-xl p-4">
-                    <div class="flex items-center justify-between">
-                        <div class="min-w-0">
-                            <p class="text-xs font-medium text-primary-500 truncate">Today</p>
-                            <p class="text-2xl font-bold text-primary-900 mt-1">{{ $stats['today'] }}</p>
-                        </div>
-                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 ml-3">
-                            <svg class="w-5 h-5 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-                <div class="stat-card bg-green-50 rounded-xl p-4">
-                    <div class="flex items-center justify-between">
-                        <div class="min-w-0">
-                            <p class="text-xs font-medium text-primary-500 truncate">Last 7 Days</p>
-                            <p class="text-2xl font-bold text-primary-900 mt-1">{{ $stats['week'] }}</p>
-                        </div>
-                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 ml-3">
-                            <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-                <div class="stat-card bg-blue-50 rounded-xl p-4">
-                    <div class="flex items-center justify-between">
-                        <div class="min-w-0">
-                            <p class="text-xs font-medium text-primary-500 truncate">Last 30 Days</p>
-                            <p class="text-2xl font-bold text-primary-900 mt-1">{{ $stats['month'] }}</p>
-                        </div>
-                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 ml-3">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-                <div class="stat-card bg-purple-50 rounded-xl p-4">
-                    <div class="flex items-center justify-between">
-                        <div class="min-w-0">
-                            <p class="text-xs font-medium text-primary-500 truncate">Active Users</p>
-                            <p class="text-2xl font-bold text-primary-900 mt-1">{{ $stats['users'] }}</p>
-                        </div>
-                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 ml-3">
-                            <svg class="w-5 h-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Filters Card -->
-        <div class="bg-white rounded-2xl shadow-sm border border-primary-100 p-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-primary-700 mb-1.5">Search</label>
-                    <input type="text" x-model="search" @input.debounce.500="filterLogs" placeholder="Search activities..."
-                        class="w-full rounded-xl border-primary-200 py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-gold-500">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-primary-700 mb-1.5">Log Type</label>
-                    <select x-model="logType" @change="filterLogs"
-                        class="w-full rounded-xl border-primary-200 py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-gold-500">
-                        <option value="">All Types</option>
-                        @foreach($logTypes as $type)
-                            <option value="{{ $type }}">{{ ucfirst(str_replace('_', ' ', $type)) }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-primary-700 mb-1.5">Event</label>
-                    <select x-model="event" @change="filterLogs"
-                        class="w-full rounded-xl border-primary-200 py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-gold-500">
-                        <option value="">All Events</option>
-                        @foreach($eventTypes as $eventType)
-                            <option value="{{ $eventType }}">{{ ucfirst($eventType) }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-primary-700 mb-1.5">User</label>
-                    <select x-model="user" @change="filterLogs"
-                        class="w-full rounded-xl border-primary-200 py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-gold-500">
-                        <option value="">All Users</option>
-                        @foreach($users as $user)
-                            <option value="{{ $user->id }}">{{ $user->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-primary-700 mb-1.5">Date Range</label>
-                    <div class="flex items-center gap-1.5">
-                        <input type="date" x-model="dateFrom" @change="filterLogs"
-                            class="flex-1 min-w-0 rounded-lg border-primary-200 py-2 px-2 text-xs focus:border-gold-500 focus:ring-gold-500">
-                        <span class="text-primary-400 text-xs flex-shrink-0">to</span>
-                        <input type="date" x-model="dateTo" @change="filterLogs"
-                            class="flex-1 min-w-0 rounded-lg border-primary-200 py-2 px-2 text-xs focus:border-gold-500 focus:ring-gold-500">
-                    </div>
-                </div>
-            </div>
-        </div>
+            @endforeach
+        </section>
 
         <!-- Activity Log Table -->
-        <div class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden">
+        <div class="panel overflow-hidden">
+            <div class="toolbar">
+                <div class="relative w-full sm:w-64">
+                    <label for="log-search" class="sr-only">Search activities</label>
+                    <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" /></svg>
+                    <input id="log-search" type="search" x-model="search" @input.debounce.500="filterLogs" placeholder="Search activities" class="input pl-9">
+                </div>
+                <label for="log-type" class="sr-only">Log type</label>
+                <select id="log-type" x-model="logType" @change="filterLogs" class="select">
+                    <option value="">All types</option>
+                    @foreach ($logTypes as $type)
+                        <option value="{{ $type }}">{{ ucfirst(str_replace('_', ' ', $type)) }}</option>
+                    @endforeach
+                </select>
+                <label for="log-event" class="sr-only">Event</label>
+                <select id="log-event" x-model="event" @change="filterLogs" class="select">
+                    <option value="">All events</option>
+                    @foreach ($eventTypes as $eventType)
+                        <option value="{{ $eventType }}">{{ ucfirst($eventType) }}</option>
+                    @endforeach
+                </select>
+                <label for="log-user" class="sr-only">User</label>
+                <select id="log-user" x-model="user" @change="filterLogs" class="select max-w-[12rem]">
+                    <option value="">All users</option>
+                    @foreach ($users as $user)
+                        <option value="{{ $user->id }}">{{ $user->name }}</option>
+                    @endforeach
+                </select>
+                <div class="flex items-center gap-1.5">
+                    <label for="log-from" class="sr-only">From date</label>
+                    <input id="log-from" type="date" x-model="dateFrom" @change="filterLogs" class="input w-auto px-2 text-xs">
+                    <span class="text-xs text-gray-400">to</span>
+                    <label for="log-to" class="sr-only">To date</label>
+                    <input id="log-to" type="date" x-model="dateTo" @change="filterLogs" class="input w-auto px-2 text-xs">
+                </div>
+            </div>
             <div class="overflow-x-auto">
                 <table class="min-w-full w-full divide-y divide-primary-100">
-                    <thead class="bg-primary-50">
+                    <thead class="bg-gray-50/80">
                         <tr>
-                            <th class="px-6 py-4 text-left text-xs font-semibold text-primary-600 uppercase">Activity</th>
-                            <th class="px-6 py-4 text-left text-xs font-semibold text-primary-600 uppercase">User</th>
-                            <th class="px-6 py-4 text-left text-xs font-semibold text-primary-600 uppercase">Event</th>
-                            <th class="px-6 py-4 text-left text-xs font-semibold text-primary-600 uppercase">Date & Time</th>
-                            <th class="px-6 py-4 text-right text-xs font-semibold text-primary-600 uppercase">Actions</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Activity</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">User</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Event</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Date & Time</th>
+                            <th class="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-primary-50" id="activity-logs-body">
@@ -183,7 +91,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="px-6 py-4 border-t border-primary-100" id="pagination-links">
+            <div class="px-4 py-2.5 border-t border-primary-100" id="pagination-links">
                 {{ $activities->links('pagination::tailwind') }}
             </div>
         </div>

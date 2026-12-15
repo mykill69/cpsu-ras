@@ -1,6 +1,6 @@
 @forelse($activities as $activity)
 <tr class="hover:bg-primary-50/30 transition-colors">
-    <td class="px-6 py-4">
+    <td class="px-4 py-2.5">
         <div class="flex items-start gap-3">
             <div class="w-8 h-8 rounded-lg bg-primary-100 flex items-center justify-center flex-shrink-0">
                 <svg class="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -25,7 +25,7 @@
             </div>
         </div>
     </td>
-    <td class="px-6 py-4 whitespace-nowrap">
+    <td class="px-4 py-2.5 whitespace-nowrap">
         @if($activity->causer)
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-full bg-primary-100 flex items-center justify-center text-xs font-medium text-primary-700">
@@ -37,7 +37,7 @@
             <span class="text-sm text-primary-400">System</span>
         @endif
     </td>
-    <td class="px-6 py-4 whitespace-nowrap">
+    <td class="px-4 py-2.5 whitespace-nowrap">
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
             @if($activity->event === 'created') bg-green-100 text-green-700
             @elseif($activity->event === 'updated') bg-blue-100 text-blue-700
@@ -48,10 +48,10 @@
             {{ ucfirst($activity->event ?? 'Unknown') }}
         </span>
     </td>
-    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary-600">
+    <td class="px-4 py-2.5 whitespace-nowrap text-sm text-primary-600">
         {{ $activity->created_at->format('M d, Y H:i:s') }}
     </td>
-    <td class="px-6 py-4 whitespace-nowrap text-right">
+    <td class="px-4 py-2.5 whitespace-nowrap text-right">
         <div class="flex items-center justify-end gap-2">
             <button type="button" 
                     onclick="activityLogManager().viewDetails({{ $activity->id }})"
@@ -79,7 +79,7 @@
 </tr>
 @empty
 <tr>
-    <td colspan="5" class="px-6 py-20 text-center">
+    <td colspan="5" class="px-4 py-12 text-center">
         <svg class="w-16 h-16 text-primary-200 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>

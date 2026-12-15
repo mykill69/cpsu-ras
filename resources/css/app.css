@@ -10,21 +10,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * CPSU Records design system
+ * --------------------------------------------------------------
+ * Density: app UI, 14px base text, 4px spacing grid.
+ *   page gutter 20–24px · section gap 16px · panel padding 16px
+ *   control height 36px (sm 32px) · table rows ~44px
+ * Colour: CPSU forest green (primary-*) for structure and actions,
+ *   gold (gold-*) only as an accent: active nav, highlights, focus.
+ * Type: IBM Plex Sans throughout; Source Serif 4 for page titles only.
+ */
+
 @layer base {
     html {
         -webkit-tap-highlight-color: transparent;
     }
 
     body {
-        @apply bg-paper font-sans text-[15px] text-gray-800 antialiased;
+        @apply bg-paper font-sans text-sm text-gray-800 antialiased;
         font-feature-settings: 'ss02';
-    }
-
-    /* Page titles get the serif — the one typographic gesture that gives the
-       archive its institutional voice. Everything else stays in Plex Sans. */
-    main h1 {
-        @apply font-serif tracking-tight;
-        font-weight: 600;
     }
 
     :focus-visible {
@@ -41,64 +45,180 @@
 }
 
 @layer components {
-    /* Surfaces */
+    /* ---------- Page scaffolding ---------- */
+    .page {
+        @apply space-y-4;
+    }
+
+    .page-header {
+        @apply flex flex-wrap items-end justify-between gap-x-4 gap-y-3;
+    }
+
+    .page-title {
+        @apply font-serif text-[22px] font-semibold leading-tight tracking-tight text-primary-950 sm:text-2xl;
+    }
+
+    .page-subtitle {
+        @apply mt-0.5 text-sm text-gray-500;
+    }
+
+    .page-actions {
+        @apply flex flex-wrap items-center gap-2;
+    }
+
+    /* ---------- Surfaces ---------- */
     .panel {
-        @apply rounded-xl border border-gray-200/80 bg-white shadow-card;
+        @apply rounded-xl border border-gray-200/90 bg-white shadow-card;
     }
 
     .panel-header {
-        @apply flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3.5;
+        @apply flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-2.5;
     }
 
     .panel-title {
         @apply text-sm font-semibold text-gray-900;
     }
 
-    .eyebrow {
-        @apply text-[11px] font-medium uppercase tracking-[0.08em] text-gray-500;
+    .panel-body {
+        @apply p-4;
     }
 
-    /* Buttons */
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500;
+    }
+
+    /* Toolbar row above a table: search, filters, bulk actions */
+    .toolbar {
+        @apply flex flex-wrap items-center gap-2 border-b border-gray-100 px-4 py-2.5;
+    }
+
+    /* ---------- Stat tiles ---------- */
+    .stat {
+        @apply relative overflow-hidden rounded-xl border border-gray-200/90 bg-white px-4 py-3 shadow-card;
+    }
+
+    .stat-label {
+        @apply text-xs font-medium text-gray-500;
+    }
+
+    .stat-value {
+        @apply mt-1 text-2xl font-semibold leading-none tracking-tight text-gray-900;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .stat-meta {
+        @apply mt-1.5 text-xs text-gray-500;
+    }
+
+    .stat-icon {
+        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700 ring-1 ring-primary-100;
+    }
+
+    /* ---------- Buttons ---------- */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-sm {
+        @apply h-8 px-2.5 text-xs;
     }
 
     .btn-primary {
-        @apply btn bg-primary-700 text-white hover:bg-primary-800 active:bg-primary-900;
+        @apply btn bg-primary-700 text-white shadow-sm hover:bg-primary-800 active:bg-primary-900;
+    }
+
+    .btn-gold {
+        @apply btn bg-gold-500 text-primary-950 shadow-sm hover:bg-gold-400;
     }
 
     .btn-secondary {
-        @apply btn border border-gray-300 bg-white text-gray-800 hover:border-gray-400 hover:bg-gray-50;
+        @apply btn border border-gray-300 bg-white text-gray-800 shadow-sm hover:border-gray-400 hover:bg-gray-50;
     }
 
     .btn-ghost {
         @apply btn text-gray-600 hover:bg-gray-100 hover:text-gray-900;
     }
 
-    /* Sidebar navigation */
+    .btn-danger {
+        @apply btn bg-red-700 text-white shadow-sm hover:bg-red-800;
+    }
+
+    .icon-btn {
+        @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900;
+    }
+
+    /* ---------- Form controls ---------- */
+    .input {
+        @apply block h-9 w-full rounded-lg border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary-600 focus:ring-primary-600;
+    }
+
+    .select {
+        @apply block h-9 rounded-lg border-gray-300 bg-white py-0 pl-3 pr-8 text-sm text-gray-800 shadow-sm focus:border-primary-600 focus:ring-primary-600;
+    }
+
+    .label {
+        @apply mb-1 block text-sm font-medium text-gray-800;
+    }
+
+    /* ---------- Tables ---------- */
+    .data-table {
+        @apply min-w-full divide-y divide-gray-100;
+    }
+
+    .data-table thead {
+        @apply bg-gray-50/80;
+    }
+
+    .data-table th {
+        @apply whitespace-nowrap px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500;
+    }
+
+    .data-table td {
+        @apply px-4 py-2.5 align-middle;
+    }
+
+    .data-table tbody tr {
+        @apply transition-colors hover:bg-primary-50/40;
+    }
+
+    /* ---------- Badges ---------- */
+    .badge {
+        @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset;
+    }
+
+    .badge-green { @apply badge bg-primary-50 text-primary-800 ring-primary-200; }
+    .badge-gold { @apply badge bg-gold-50 text-gold-800 ring-gold-200; }
+    .badge-gray { @apply badge bg-gray-100 text-gray-700 ring-gray-200; }
+    .badge-red { @apply badge bg-red-50 text-red-700 ring-red-200; }
+
+    /* ---------- Sidebar navigation (dark CPSU green rail) ---------- */
     .nav-item {
-        @apply relative flex items-center gap-3 rounded-md px-3 py-2 text-sm text-gray-600 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900;
+        @apply relative flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13.5px] text-primary-100/75 transition-colors duration-150 hover:bg-white/[0.06] hover:text-white;
     }
 
     .nav-item svg {
-        @apply h-[18px] w-[18px] shrink-0 text-gray-400 transition-colors;
+        @apply h-[18px] w-[18px] shrink-0 text-primary-300/70 transition-colors;
     }
 
     .nav-item:hover svg {
-        @apply text-gray-600;
+        @apply text-primary-100;
     }
 
     .nav-item[aria-current='page'] {
-        @apply bg-primary-50 font-medium text-primary-800;
+        @apply bg-white/10 font-medium text-white;
     }
 
     .nav-item[aria-current='page'] svg {
-        @apply text-primary-600;
+        @apply text-gold-400;
     }
 
     .nav-item[aria-current='page']::before {
         content: '';
-        @apply absolute -left-3 top-1.5 bottom-1.5 w-[3px] rounded-r bg-gold-500;
+        @apply absolute -left-3 top-1 bottom-1 w-[3px] rounded-r bg-gold-500;
+    }
+
+    .nav-heading {
+        @apply mb-1 px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-primary-300/60;
     }
 
     .tabular {

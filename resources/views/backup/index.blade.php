@@ -3,92 +3,41 @@
 @section('title', 'Backup & Sync')
 
 @section('content')
-    <div x-data="backupManager()">
-        <!-- Header -->
-        <div class="bg-white rounded-2xl shadow-sm border border-primary-100 p-6 mb-6">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div
-                        class="w-12 h-12 rounded-xl bg-primary-50 text-primary-700 ring-1 ring-primary-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-bold text-primary-900">Backup & Sync</h1>
-                        <p class="text-sm text-primary-500 mt-0.5">Sync files to backup storage for safekeeping</p>
-                    </div>
-                </div>
-                <button @click="syncAll()"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-primary-700 hover:bg-primary-800 rounded-lg text-sm font-medium text-white transition-all duration-200 whitespace-nowrap">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+    <div x-data="backupManager()" class="page">
+        <x-page-header title="Backup & Sync" subtitle="Copy archived files to Google Drive for safekeeping.">
+            <x-slot:actions>
+                <a href="{{ route('backup.synced') }}" class="btn-secondary">View synced files</a>
+                <button type="button" @click="syncAll()" class="btn-primary">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
-                    Sync All Files
+                    Sync all files
                 </button>
-            </div>
+            </x-slot:actions>
+        </x-page-header>
 
-            <!-- Stats Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-                <div class="bg-primary-50 rounded-xl p-5 border border-primary-200">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-primary-200 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-primary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-primary-900">{{ $totalFiles }}</p>
-                            <p class="text-xs text-primary-500">Total Files</p>
-                        </div>
-                    </div>
-                </div>
-                <a href="{{ route('backup.synced') }}"
-                    class="bg-gold-50 rounded-xl p-5 border border-gold-200 hover:shadow-md transition-all duration-200 cursor-pointer block">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gold-200 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-gold-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-gold-700">{{ $syncedCount }}</p>
-                            <p class="text-xs text-gold-600">Synced Files</p>
-                        </div>
-                    </div>
-                </a>
-                <div class="bg-gray-50 rounded-xl p-5 border border-gray-200">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gray-200 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7c-2 0-3 1-3 3z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-gray-800">{{ \App\Models\File::formatBytes($totalSize) }}</p>
-                            <p class="text-xs text-gray-500">Total Size</p>
-                        </div>
-                    </div>
-                </div>
+        <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Backup figures">
+            <div class="stat flex items-start gap-3">
+                <span class="stat-icon"><svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg></span>
+                <div><p class="stat-label">Total files</p><p class="stat-value">{{ number_format($totalFiles) }}</p></div>
             </div>
-        </div>
+            <div class="stat flex items-start gap-3">
+                <span class="stat-icon bg-gold-50 text-gold-700 ring-gold-200"><svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></span>
+                <div><p class="stat-label">Pending</p><p class="stat-value">{{ number_format($pendingTotal) }}</p></div>
+            </div>
+            <a href="{{ route('backup.synced') }}" class="stat flex items-start gap-3 transition hover:border-primary-300 hover:shadow-md">
+                <span class="stat-icon"><svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
+                <div><p class="stat-label">Synced</p><p class="stat-value">{{ number_format($syncedCount) }}</p></div>
+            </a>
+            <div class="stat flex items-start gap-3">
+                <span class="stat-icon"><svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375" /></svg></span>
+                <div><p class="stat-label">Total size</p><p class="stat-value">{{ \App\Models\File::formatBytes($totalSize) }}</p></div>
+            </div>
+        </section>
 
-        <!-- Files Table -->
-        <div class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden">
-            <!-- Table Header -->
-            <div class="px-6 py-4 border-b border-primary-100 bg-primary-50/50">
-                <h2 class="text-lg font-semibold text-primary-900 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                    </svg>
-                    Pending Backup Files
-                    <span class="text-xs text-primary-400 font-normal">({{ $pendingTotal }} {{ Str::plural('file', $pendingTotal) }})</span>
-                </h2>
+        <div class="panel overflow-hidden">
+            <div class="panel-header">
+                <h2 class="panel-title">Pending backup <span class="ml-1 font-normal text-gray-500 tabular">{{ $pendingTotal }}</span></h2>
             </div>
 
             <div x-data="fileTable('{{ route('backup.index') }}', @js($search))">

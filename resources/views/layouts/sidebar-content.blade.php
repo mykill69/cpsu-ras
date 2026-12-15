@@ -33,19 +33,20 @@
     $initials = strtoupper(substr($user->first_name, 0, 1) . substr($user->last_name, 0, 1));
 @endphp
 
-<div class="flex grow flex-col overflow-y-auto border-r border-gray-200 bg-white">
+<div class="flex grow flex-col overflow-y-auto bg-primary-900 text-white">
+    <div class="h-[3px] shrink-0 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-600" aria-hidden="true"></div>
     <!-- Brand -->
-    <a href="{{ route('dashboard') }}" class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-100 px-5">
-        <img src="{{ asset('images/cpsu-logo.png') }}" alt="" class="h-9 w-9 shrink-0" width="36" height="36">
+    <a href="{{ route('dashboard') }}" class="flex h-[45px] shrink-0 items-center gap-2.5 border-b border-white/10 px-4">
+        <img src="{{ asset('images/cpsu-logo.png') }}" alt="" class="h-8 w-8 shrink-0 rounded-full bg-white/90 p-px" width="32" height="32">
         <span class="min-w-0 leading-tight">
-            <span class="block font-serif text-[17px] font-semibold text-primary-900">CPSU Records</span>
-            <span class="block text-[11px] text-gray-500">Archive System</span>
+            <span class="block font-serif text-base font-semibold text-white">CPSU Records</span>
+            <span class="block text-[11px] text-gold-300/90">Records Archive System</span>
         </span>
     </a>
 
-    <nav class="flex flex-1 flex-col gap-6 px-3 py-5" aria-label="Main">
+    <nav class="flex flex-1 flex-col gap-5 px-3 py-4" aria-label="Main">
         <div>
-            <p class="eyebrow mb-1.5 px-3">Workspace</p>
+            <p class="nav-heading">Workspace</p>
             <ul role="list" class="space-y-0.5">
                 @foreach ($workspace as $item)
                     <li>
@@ -63,7 +64,7 @@
 
         @if (count($admin))
             <div>
-                <p class="eyebrow mb-1.5 px-3">Administration</p>
+                <p class="nav-heading">Administration</p>
                 <ul role="list" class="space-y-0.5">
                     @foreach ($admin as $item)
                         <li>
@@ -82,21 +83,21 @@
     </nav>
 
     <!-- Account -->
-    <div class="border-t border-gray-100 p-3">
-        <div class="flex items-center gap-3 rounded-lg px-2 py-2">
+    <div class="border-t border-white/10 p-2.5">
+        <div class="flex items-center gap-2.5 rounded-lg bg-white/[0.04] px-2 py-1.5">
             <span
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-700 text-xs font-semibold text-white"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-500 text-xs font-semibold text-primary-950"
                 aria-hidden="true">{{ $initials }}</span>
             <div class="min-w-0 flex-1 leading-tight">
-                <p class="truncate text-sm font-medium text-gray-900">{{ $user->name }}</p>
-                <p class="truncate text-xs text-gray-500">
+                <p class="truncate text-[13px] font-medium text-white">{{ $user->name }}</p>
+                <p class="truncate text-[11px] text-primary-200/70">
                     {{ $role ? ucwords(str_replace('_', ' ', $role)) : $user->email }}
                 </p>
             </div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" title="Sign out"
-                    class="rounded-md p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900">
+                    class="rounded-md p-1.5 text-primary-200/70 transition-colors hover:bg-white/10 hover:text-white">
                     <span class="sr-only">Sign out</span>
                     <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"

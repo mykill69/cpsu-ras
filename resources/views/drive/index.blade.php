@@ -13,7 +13,7 @@
             x-transition:leave-end="opacity-0"
             class="fixed inset-0 z-50 bg-primary-900/95 backdrop-blur-sm flex items-center justify-center">
             <div class="text-center max-w-lg mx-auto px-4">
-                <div class="relative inline-flex items-center justify-center mb-8">
+                <div class="relative inline-flex items-center justify-center mb-5">
                     <div
                         class="w-32 h-32 bg-gold-500/20 rounded-full flex items-center justify-center border-4 border-dashed border-gold-500/50 animate-bounce">
                         <svg class="w-16 h-16 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -24,7 +24,7 @@
                     <div class="absolute inset-0 w-32 h-32 rounded-full border-4 border-gold-500/30 animate-ping"></div>
                 </div>
                 <h2 class="text-3xl font-bold text-white mb-3">Drop files or folders here</h2>
-                <p class="text-lg text-primary-200 mb-8">
+                <p class="text-lg text-primary-200 mb-5">
                     Release to upload to
                     <span class="text-gold-400 font-semibold" x-text="currentFolder ? currentFolder.name : 'My Drive'">My
                         Drive</span>
@@ -33,109 +33,72 @@
         </div>
 
         <!-- Page Header -->
-        <div class="mb-8">
-            <!-- Breadcrumbs -->
-            <nav class="flex mb-4" aria-label="Breadcrumb">
-                <ol class="flex flex-wrap items-center gap-x-1.5 text-sm">
-                    <li class="flex items-center">
-                        <a href="{{ route('drive.index') }}"
-                            class="flex items-center px-2.5 py-1.5 rounded-lg text-primary-500 hover:text-gold-500 hover:bg-primary-50 transition-all duration-200 font-medium">
-                            <svg class="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                            </svg>
-                            My Drive
-                        </a>
-                    </li>
-                    <template x-for="(folder, index) in breadcrumbs" :key="folder.id">
-                        <li class="flex items-center">
-                            <svg class="w-4 h-4 text-primary-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <a :href="baseUrl + '/folder/' + folder.id"
-                                class="px-2.5 py-1.5 rounded-lg text-primary-500 hover:text-gold-500 hover:bg-primary-50 transition-all duration-200 font-medium truncate max-w-[150px]"
-                                x-text="folder.name"></a>
-                        </li>
-                    </template>
-                </ol>
-            </nav>
-
-            <!-- Title and Actions Card -->
-            <div class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden">
-                <div class="p-5 sm:p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-                        <div class="flex items-center gap-4 min-w-0">
-                            <div class="hidden sm:flex items-center justify-center w-12 h-12 rounded-xl bg-primary-50 text-primary-700 ring-1 ring-primary-100 flex-shrink-0">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <h1 class="text-2xl sm:text-3xl font-bold text-primary-900 truncate" x-text="currentFolder ? currentFolder.name : 'My Drive'">My Drive</h1>
-                                <div class="flex items-center gap-2 mt-1.5">
-                                    <span class="inline-flex items-center gap-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full px-2.5 py-0.5 tabular">
-                                        <span x-text="baseFolders.length"></span> <span x-text="baseFolders.length === 1 ? 'folder' : 'folders'"></span>
-                                    </span>
-                                    <span class="text-primary-300">·</span>
-                                    <span class="inline-flex items-center gap-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full px-2.5 py-0.5 tabular">
-                                        <span x-text="baseFiles.length"></span> <span x-text="baseFiles.length === 1 ? 'file' : 'files'"></span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3">
-                            <button @click="showCreateFolder = true"
-                                class="btn-secondary whitespace-nowrap">
-                                <svg class="w-4 h-4 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                                </svg>
-                                New Folder
-                            </button>
-                            <button @click="$refs.fileInput.click()"
-                                class="btn-primary whitespace-nowrap">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                                </svg>
-                                Upload Files
-                            </button>
-                            <button @click="$refs.folderInput.click()"
-                                class="btn-secondary whitespace-nowrap">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.5v15m7.5-7.5h-15" />
-                                </svg>
-                                Upload Folder
-                            </button>
-                        </div>
+        <div class="mb-4 space-y-3">
+            <div class="page-header">
+                <div class="min-w-0">
+                    <!-- Breadcrumbs -->
+                    <nav aria-label="Breadcrumb" class="mb-0.5">
+                        <ol class="flex flex-wrap items-center gap-x-1 text-xs text-gray-500">
+                            <li>
+                                <a href="{{ route('drive.index') }}" class="font-medium hover:text-primary-700 hover:underline">My Drive</a>
+                            </li>
+                            <template x-for="(folder, index) in breadcrumbs" :key="folder.id">
+                                <li class="flex items-center gap-x-1">
+                                    <svg class="h-3 w-3 shrink-0 text-gray-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg>
+                                    <a :href="baseUrl + '/folder/' + folder.id" class="max-w-[160px] truncate font-medium hover:text-primary-700 hover:underline" x-text="folder.name"></a>
+                                </li>
+                            </template>
+                        </ol>
+                    </nav>
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h1 class="page-title truncate" x-text="currentFolder ? currentFolder.name : 'My Drive'">My Drive</h1>
+                        <p class="text-xs text-gray-500 tabular">
+                            <span x-text="baseFolders.length"></span> <span x-text="baseFolders.length === 1 ? 'folder' : 'folders'"></span>
+                            · <span x-text="baseFiles.length"></span> <span x-text="baseFiles.length === 1 ? 'file' : 'files'"></span>
+                        </p>
                     </div>
                 </div>
 
-                <!-- Search -->
-                <div class="border-t border-gray-100 bg-gray-50/60 px-5 py-3 sm:px-6">
-                    <form role="search" @submit.prevent="runSearch(true)" class="relative">
-                        <label for="drive-search" class="sr-only">Search</label>
-                        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                        </svg>
-                        <input id="drive-search" x-ref="searchInput" type="search" autocomplete="off" spellcheck="false"
-                            x-model="searchQuery" @input.debounce.300ms="runSearch()" @keydown.escape="clearSearch()"
-                            :placeholder="currentFolder ? 'Search files and folders in ' + currentFolder.name : 'Search folders and files in My Drive'"
-                            class="block w-full rounded-lg border-gray-300 bg-white py-2 pl-9 pr-24 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary-600 focus:ring-primary-600 [&::-webkit-search-cancel-button]:hidden">
-                        <div class="absolute inset-y-0 right-2 flex items-center gap-1.5">
-                            <svg x-show="searchLoading" x-cloak class="h-4 w-4 animate-spin text-gray-400" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3" />
-                                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                            </svg>
-                            <button type="button" x-show="searchQuery" x-cloak @click="clearSearch()"
-                                class="rounded px-1.5 py-0.5 text-xs font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900">Clear</button>
-                            <kbd x-show="!searchQuery" class="hidden rounded border border-gray-200 bg-gray-50 px-1.5 font-sans text-[11px] text-gray-400 sm:inline">/</kbd>
-                        </div>
-                    </form>
+                <div class="page-actions">
+                    <button type="button" @click="showCreateFolder = true" class="btn-secondary">
+                        <svg class="h-4 w-4 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10.5v6m3-3H9m4.06-7.19-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" /></svg>
+                        New folder
+                    </button>
+                    <button type="button" @click="$refs.folderInput.click()" class="btn-secondary">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" /></svg>
+                        Upload folder
+                    </button>
+                    <button type="button" @click="$refs.fileInput.click()" class="btn-primary">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                        Upload files
+                    </button>
                 </div>
             </div>
+
+            <!-- Search -->
+            <form role="search" @submit.prevent="runSearch(true)" class="relative max-w-xl">
+                <label for="drive-search" class="sr-only">Search</label>
+                <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                </svg>
+                <input id="drive-search" x-ref="searchInput" type="search" autocomplete="off" spellcheck="false"
+                    x-model="searchQuery" @input.debounce.300ms="runSearch()" @keydown.escape="clearSearch()"
+                    :placeholder="currentFolder ? 'Search files and folders in ' + currentFolder.name : 'Search folders and files in My Drive'"
+                    class="input pl-9 pr-24 [&::-webkit-search-cancel-button]:hidden">
+                <div class="absolute inset-y-0 right-2 flex items-center gap-1.5">
+                    <svg x-show="searchLoading" x-cloak class="h-4 w-4 animate-spin text-gray-400" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3" />
+                        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                    <button type="button" x-show="searchQuery" x-cloak @click="clearSearch()"
+                        class="rounded px-1.5 py-0.5 text-xs font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900">Clear</button>
+                    <kbd x-show="!searchQuery" class="hidden rounded border border-gray-200 bg-gray-50 px-1.5 font-sans text-[11px] text-gray-400 sm:inline">/</kbd>
+                </div>
+            </form>
         </div>
 
         <!-- Search status -->
-        <div x-show="searchActive" x-cloak class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+        <div x-show="searchActive" x-cloak class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <p class="text-sm text-gray-600" aria-live="polite">
                 <template x-if="!searchLoading">
                     <span>
@@ -153,7 +116,7 @@
 
         <!-- No results -->
         <div x-show="searchActive && !searchLoading && folders.length === 0 && files.length === 0" x-cloak
-            class="panel px-6 py-14 text-center">
+            class="panel px-4 py-10 text-center">
             <p class="text-sm font-medium text-gray-900">No folders or files match “<span x-text="searchedFor"></span>”</p>
             <p class="mt-1 text-sm text-gray-500">Check the spelling, or try part of the name, e.g. a year or a document number.</p>
         </div>
@@ -164,23 +127,23 @@
 
         <!-- Empty State -->
         <div x-show="folders.length === 0 && files.length === 0 && !isDragging && !searchActive" x-cloak style="display: none;">
-            <div class="text-center py-20">
-                <div class="relative inline-flex items-center justify-center mb-8">
-                    <div class="w-32 h-32 bg-primary-50 rounded-3xl flex items-center justify-center shadow-lg">
-                        <svg class="w-16 h-16 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="text-center py-10">
+                <div class="relative inline-flex items-center justify-center mb-4">
+                    <div class="h-16 w-16 rounded-2xl bg-primary-50 ring-1 ring-primary-100 flex items-center justify-center">
+                        <svg class="h-8 w-8 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
                         </svg>
                     </div>
                 </div>
-                <h3 class="text-2xl font-bold text-primary-900 mb-3">Drag & drop files or folders here</h3>
-                <p class="text-primary-500 mb-8 max-w-md mx-auto text-base leading-relaxed">
+                <h3 class="text-base font-semibold text-gray-900 mb-1">Drag & drop files or folders here</h3>
+                <p class="text-sm text-gray-500 mb-4 max-w-md mx-auto">
                     You can drag and drop individual files or entire folders directly into this window.
                 </p>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <button @click="$refs.fileInput.click()" class="inline-flex items-center gap-2 px-6 py-3.5 bg-primary-700 hover:bg-primary-800 rounded-lg text-sm font-medium text-white transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105">
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button @click="$refs.fileInput.click()" class="btn-primary">
                         Choose Files
                     </button>
-                    <button @click="$refs.folderInput.click()" class="inline-flex items-center gap-2 px-6 py-3.5 bg-primary-600 hover:bg-primary-700 rounded-xl text-sm font-semibold text-white transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105">
+                    <button @click="$refs.folderInput.click()" class="btn-secondary">
                         Choose Folder
                     </button>
                 </div>
@@ -188,16 +151,16 @@
         </div>
 
         <!-- Folders Section -->
-        <div x-show="folders.length > 0" class="mb-8">
-            <h2 class="text-lg font-semibold text-primary-900 mb-4 flex items-center">
+        <div x-show="folders.length > 0" class="mb-5">
+            <h2 class="mb-2 flex items-center text-xs font-semibold uppercase tracking-wider text-gray-500">
                 <svg class="w-5 h-5 mr-2 text-gold-500" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
                 </svg>
                 Folders
             </h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                 <template x-for="folder in folders" :key="folder.id">
-                    <div class="card-hover group relative bg-white rounded-xl shadow-sm border border-primary-100 cursor-pointer overflow-hidden"
+                    <div class="card-hover group relative panel cursor-pointer overflow-hidden"
                         @click="navigateToFolder(folder.id)" @contextmenu.prevent="showContextMenu($event, folder)">
                         <div x-data="{ menuOpen: false }" style="position: absolute; top: 8px; right: 8px; z-index: 20;">
                             <button @click.stop="menuOpen = !menuOpen"
@@ -244,15 +207,15 @@
 
         <!-- Files Section -->
         <div x-show="files.length > 0">
-            <h2 class="text-lg font-semibold text-primary-900 mb-4 flex items-center">
+            <h2 class="mb-2 flex items-center text-xs font-semibold uppercase tracking-wider text-gray-500">
                 <svg class="w-5 h-5 mr-2 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
                 Files
             </h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                 <template x-for="file in files" :key="file.id">
-                    <div class="card-hover group relative bg-white rounded-xl shadow-sm border border-primary-100 overflow-hidden cursor-pointer"
+                    <div class="card-hover group relative panel overflow-hidden cursor-pointer"
                         @click="previewFile(file)" @contextmenu.prevent="showFileContextMenu($event, file)">
                         
                         <!-- Sync Status Badge -->

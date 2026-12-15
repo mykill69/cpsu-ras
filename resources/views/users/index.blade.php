@@ -8,33 +8,29 @@
     $tabs = ['' => 'All', 'active' => 'Active', 'inactive' => 'Inactive', 'deleted' => 'Deleted'];
 @endphp
 
-<div class="space-y-6" x-data="userManagement(@js([
+<div class="page" x-data="userManagement(@js([
     'indexUrl' => route('users.index'),
     'baseUrl' => url('users'),
     'counts' => $counts,
 ]))" @keydown.escape.window="closeModal()">
 
-    {{-- Header --}}
-    <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <p class="eyebrow">Administration</p>
-            <h1 class="mt-1 text-3xl font-semibold text-gray-900">Users</h1>
-            <p class="mt-1 text-sm text-gray-500">Who can sign in, what they can do, and which office they belong to.</p>
-        </div>
-        <button type="button" @click="openCreate()" class="btn-primary">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" /></svg>
-            Add user
-        </button>
-    </div>
+    <x-page-header title="Users" subtitle="Who can sign in, what they can do, and which office they belong to.">
+        <x-slot:actions>
+            <button type="button" @click="openCreate()" class="btn-primary">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" /></svg>
+                Add user
+            </button>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="panel overflow-hidden">
         {{-- Status tabs --}}
-        <div class="flex gap-1 overflow-x-auto border-b border-gray-200 px-4 sm:px-6" role="tablist" aria-label="Filter by status">
+        <div class="flex gap-1 overflow-x-auto border-b border-gray-200 px-2" role="tablist" aria-label="Filter by status">
             @foreach ($tabs as $value => $label)
                 <button type="button" role="tab" @click="setStatus(@js($value))"
                     :aria-selected="(filters.status === @js($value)).toString()"
                     :class="filters.status === @js($value) ? 'border-primary-700 text-primary-900' : 'border-transparent text-gray-500 hover:text-gray-800'"
-                    class="-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium">
+                    class="-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium">
                     {{ $label }}
                     <span class="tabular rounded-full bg-gray-100 px-1.5 py-px text-xs text-gray-600" x-text="counts[@js($value)] ?? 0">{{ $counts[$value] ?? 0 }}</span>
                 </button>
@@ -42,19 +38,19 @@
         </div>
 
         {{-- Filters --}}
-        <div class="flex flex-wrap items-center gap-3 border-b border-gray-200 px-4 py-3 sm:px-6">
+        <div class="toolbar">
             <div class="relative w-full sm:w-72">
                 <label for="user-search" class="sr-only">Search users</label>
                 <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" /></svg>
                 <input id="user-search" type="search" x-model="filters.search" @input.debounce.300ms="reload()" @keydown.escape.stop="filters.search = ''; reload()"
                     placeholder="Name, email or position" autocomplete="off"
-                    class="block w-full rounded-lg border-gray-300 bg-white py-2 pl-9 pr-9 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary-600 focus:ring-primary-600">
+                    class="input pl-9 pr-9">
                 <svg x-show="loading" x-cloak class="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-primary-700" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3" /><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
             </div>
 
             <label class="sr-only" for="role-filter">Role</label>
             <select id="role-filter" x-model="filters.role" @change="reload()"
-                class="rounded-lg border-gray-300 py-2 pl-3 pr-9 text-sm text-gray-800 shadow-sm focus:border-primary-600 focus:ring-primary-600">
+                class="select">
                 <option value="">All roles</option>
                 @foreach ($roles as $role)
                     <option value="{{ $role->name }}">{{ Str::headline($role->name) }}</option>
@@ -63,14 +59,14 @@
 
             <label class="sr-only" for="dept-filter">Department</label>
             <select id="dept-filter" x-model="filters.department" @change="reload()"
-                class="max-w-[14rem] rounded-lg border-gray-300 py-2 pl-3 pr-9 text-sm text-gray-800 shadow-sm focus:border-primary-600 focus:ring-primary-600">
+                class="select max-w-[14rem]">
                 <option value="">All departments</option>
                 @foreach ($departments as $dept)
                     <option value="{{ $dept->id }}">{{ $dept->name }}</option>
                 @endforeach
             </select>
 
-            <button type="button" x-show="hasFilters()" x-cloak @click="resetFilters()" class="btn-ghost py-2 text-sm">Reset</button>
+            <button type="button" x-show="hasFilters()" x-cloak @click="resetFilters()" class="btn-ghost btn-sm">Reset</button>
         </div>
 
         <div x-ref="table" @click="paginate($event)" class="transition-opacity" :class="loading && 'opacity-50'" :aria-busy="loading.toString()">
@@ -83,9 +79,9 @@
         <div class="flex min-h-full items-center justify-center p-4">
             <div x-show="modal" x-transition.opacity class="fixed inset-0 bg-gray-900/40" @click="closeModal()"></div>
 
-            <div x-show="modal" x-transition class="relative w-full max-w-lg rounded-2xl bg-white shadow-xl ring-1 ring-gray-200">
+            <div x-show="modal" x-transition class="relative w-full max-w-lg rounded-xl bg-white shadow-xl ring-1 ring-gray-200">
                 <form @submit.prevent="save()" novalidate>
-                    <div class="flex items-start justify-between border-b border-gray-200 px-6 py-4">
+                    <div class="flex items-start justify-between border-b border-gray-200 px-4 py-2.5">
                         <div>
                             <h2 id="user-modal-title" class="text-lg font-semibold text-gray-900" x-text="modal === 'edit' ? 'Edit user' : 'Add user'"></h2>
                             <p class="mt-0.5 text-sm text-gray-500" x-text="modal === 'edit' ? 'Changes apply the next time they load a page.' : 'They can sign in as soon as the account is created.'"></p>
@@ -95,7 +91,7 @@
                         </button>
                     </div>
 
-                    <div class="space-y-4 px-6 py-5">
+                    <div class="space-y-4 px-4 py-5">
                         <div x-show="formError" x-cloak class="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800" role="alert" x-text="formError"></div>
 
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -174,7 +170,7 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col-reverse gap-2 border-t border-gray-200 bg-gray-50/60 px-6 py-4 sm:flex-row sm:justify-end">
+                    <div class="flex flex-col-reverse gap-2 border-t border-gray-200 bg-gray-50/60 px-4 py-2.5 sm:flex-row sm:justify-end">
                         <button type="button" @click="closeModal()" class="btn-secondary">Cancel</button>
                         <button type="submit" class="btn-primary" :disabled="saving">
                             <svg x-show="saving" x-cloak class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3" /><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>

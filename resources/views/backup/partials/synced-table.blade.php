@@ -10,13 +10,13 @@
                 @include('backup.partials.sort-th', ['key' => 'size', 'label' => 'Size', 'firstDir' => 'desc'])
                 @include('backup.partials.sort-th', ['key' => 'type', 'label' => 'Type', 'firstDir' => 'asc'])
                 @include('backup.partials.sort-th', ['key' => 'synced', 'label' => 'Synced at', 'firstDir' => 'desc'])
-                <th scope="col" class="px-6 py-3 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Drive link</th>
+                <th scope="col" class="px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Drive link</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
             @forelse ($files as $file)
                 <tr class="transition-colors duration-150 hover:bg-gray-50">
-                    <td class="w-full max-w-0 px-6 py-4">
+                    <td class="w-full max-w-0 px-4 py-2.5">
                         <div class="flex items-center gap-3">
                             <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -29,14 +29,14 @@
                             </div>
                         </div>
                     </td>
-                    <td class="tabular whitespace-nowrap px-6 py-4 text-sm text-gray-700">{{ $file->formatted_size }}</td>
-                    <td class="whitespace-nowrap px-6 py-4">
+                    <td class="tabular whitespace-nowrap px-4 py-2.5 text-sm text-gray-700">{{ $file->formatted_size }}</td>
+                    <td class="whitespace-nowrap px-4 py-2.5">
                         <span class="inline-flex rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold uppercase text-gray-700">{{ $file->extension }}</span>
                     </td>
-                    <td class="tabular whitespace-nowrap px-6 py-4 text-sm text-gray-600">
+                    <td class="tabular whitespace-nowrap px-4 py-2.5 text-sm text-gray-600">
                         {{ $file->updated_at->format('M d, Y h:i A') }}
                     </td>
-                    <td class="whitespace-nowrap px-6 py-4 text-center">
+                    <td class="whitespace-nowrap px-4 py-2.5 text-center">
                         @php
                             $metadata = is_string($file->metadata) ? json_decode($file->metadata, true) : ($file->metadata ?? []);
                             $driveLink = $metadata['google_drive_link'] ?? null;
@@ -53,7 +53,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-16 text-center">
+                    <td colspan="5" class="px-4 py-10 text-center">
                         @if ($search !== '')
                             <h3 class="text-base font-semibold text-gray-900">No synced files match “{{ $search }}”</h3>
                             <p class="mt-1 text-sm text-gray-500">Try part of the file name, a type like “pdf”, or the uploader’s name.</p>
@@ -73,7 +73,7 @@
 </div>
 
 @if ($files->hasPages())
-    <div class="border-t border-gray-200 px-6 py-4">
+    <div class="border-t border-gray-200 px-4 py-2.5">
         {{ $files->links() }}
     </div>
 @endif

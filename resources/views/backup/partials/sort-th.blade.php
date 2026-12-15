@@ -11,7 +11,7 @@
     // The controller saves this choice and redirects back to the clean URL.
     $href = request()->url() . '?' . http_build_query(['sort' => $key, 'direction' => $next]);
 @endphp
-<th scope="col" class="px-6 py-3 text-left"
+<th scope="col" class="px-4 py-2 text-left"
     aria-sort="{{ $active ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
     <a href="{{ $href }}"
         class="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold uppercase tracking-wider {{ $active ? 'text-primary-800' : 'text-gray-500 hover:text-gray-900' }}">

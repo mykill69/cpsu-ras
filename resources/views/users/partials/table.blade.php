@@ -21,7 +21,7 @@
         $color = $active ? 'text-primary-800' : 'text-gray-500 hover:text-gray-900';
         $iconColor = $active ? 'text-primary-700' : 'text-gray-300 group-hover:text-gray-500';
 
-        return '<th scope="col" class="px-6 py-3 text-left" aria-sort="' . $aria . '">'
+        return '<th scope="col" class="px-4 py-2 text-left" aria-sort="' . $aria . '">'
             . '<button type="button" @click="sortBy(\'' . $key . '\')" class="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold uppercase tracking-wider ' . $color . '">'
             . e($label) . '<svg class="h-3.5 w-3.5 ' . $iconColor . '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' . $icon . '</svg></button></th>';
     };
@@ -34,11 +34,11 @@
         <thead class="bg-gray-50/70">
             <tr>
                 {!! $sortHeader('name', 'User') !!}
-                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Role</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Department &amp; position</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Status</th>
+                <th scope="col" class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Role</th>
+                <th scope="col" class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Department &amp; position</th>
+                <th scope="col" class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Status</th>
                 {!! $sortHeader('last_login', 'Last sign-in') !!}
-                <th scope="col" class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500"><span class="sr-only">Actions</span></th>
+                <th scope="col" class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wider text-gray-500"><span class="sr-only">Actions</span></th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
@@ -52,7 +52,7 @@
                     $initials = strtoupper(mb_substr($user->first_name, 0, 1) . mb_substr($user->last_name, 0, 1));
                 @endphp
                 <tr class="transition-colors hover:bg-gray-50 {{ $isDeleted ? 'bg-gray-50/60' : '' }}">
-                    <td class="px-6 py-3.5">
+                    <td class="px-4 py-2.5">
                         <div class="flex items-center gap-3">
                             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold {{ $isDeleted || ! $user->is_active ? 'bg-gray-100 text-gray-400' : 'bg-primary-100 text-primary-800' }}">{{ $initials }}</span>
                             <div class="min-w-0">
@@ -66,16 +66,16 @@
                             </div>
                         </div>
                     </td>
-                    <td class="whitespace-nowrap px-6 py-3.5">
+                    <td class="whitespace-nowrap px-4 py-2.5">
                         <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset {{ $roleStyles[$role] ?? 'bg-gray-100 text-gray-600 ring-gray-200' }}">
                             {{ $role ? Str::headline($role) : 'No role' }}
                         </span>
                     </td>
-                    <td class="px-6 py-3.5">
+                    <td class="px-4 py-2.5">
                         <p class="whitespace-nowrap text-sm text-gray-800">{{ $user->department->name ?? '—' }}</p>
                         <p class="whitespace-nowrap text-xs text-gray-500">{{ $user->position ?: '—' }}</p>
                     </td>
-                    <td class="whitespace-nowrap px-6 py-3.5">
+                    <td class="whitespace-nowrap px-4 py-2.5">
                         @if ($isDeleted)
                             <span class="inline-flex items-center gap-1.5 text-xs font-medium text-red-700">
                                 <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span> Deleted {{ $user->deleted_at->diffForHumans() }}
@@ -100,11 +100,11 @@
                             </button>
                         @endif
                     </td>
-                    <td class="tabular whitespace-nowrap px-6 py-3.5 text-sm text-gray-600"
+                    <td class="tabular whitespace-nowrap px-4 py-2.5 text-sm text-gray-600"
                         @if ($user->last_login_at) title="{{ $user->last_login_at->format('M d, Y h:i A') }}" @endif>
                         {{ $user->last_login_at ? $user->last_login_at->diffForHumans() : 'Never' }}
                     </td>
-                    <td class="whitespace-nowrap px-6 py-3.5 text-right">
+                    <td class="whitespace-nowrap px-4 py-2.5 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @if ($isDeleted)
                                 @if ($canManage)
@@ -132,7 +132,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="px-6 py-16 text-center">
+                    <td colspan="6" class="px-4 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400">
                             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>
                         </div>
@@ -146,7 +146,7 @@
 </div>
 
 @if ($users->hasPages())
-    <div class="border-t border-gray-200 px-6 py-4">
+    <div class="border-t border-gray-200 px-4 py-2.5">
         {{ $users->links() }}
     </div>
 @endif

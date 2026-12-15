@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#F6F5F1">
+    <meta name="theme-color" content="#13291D">
     <title>@yield('title') · CPSU RAS</title>
 
     <link rel="shortcut icon" href="{{ asset('images/cpsu-logo.png') }}" type="image/png">
@@ -26,12 +26,12 @@
     <div x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false" class="min-h-full">
         @include('layouts.sidebar')
 
-        <div class="lg:pl-64">
+        <div class="lg:pl-60">
             @include('layouts.navigation')
 
             @if (session('maintenance_mode'))
                 <div class="border-b border-amber-200 bg-amber-50">
-                    <div class="mx-auto flex max-w-[1400px] items-start gap-2.5 px-4 py-2.5 sm:px-6 lg:px-8">
+                    <div class="flex max-w-[1680px] items-start gap-2.5 px-4 py-2 sm:px-5 lg:px-6">
                         <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -45,7 +45,7 @@
                 </div>
             @endif
 
-            <main id="main" class="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <main id="main" class="w-full max-w-[1680px] px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
                 @yield('content')
             </main>
         </div>

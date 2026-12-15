@@ -9,7 +9,7 @@
         x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
         class="fixed inset-y-0 left-0 flex w-72 max-w-[85vw]">
         <button type="button" @click="sidebarOpen = false"
-            class="absolute right-2 top-3 z-10 rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900">
+            class="absolute right-2 top-2.5 z-10 rounded-md p-2 text-primary-200 hover:bg-white/10 hover:text-white">
             <span class="sr-only">Close menu</span>
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -20,6 +20,6 @@
 </div>
 
 <!-- Desktop rail -->
-<div class="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:w-64 lg:flex-col">
+<div class="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:w-60 lg:flex-col">
     @include('layouts.sidebar-content')
 </div>

@@ -1,5 +1,5 @@
 <header class="sticky top-0 z-30 border-b border-gray-200/80 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
-    <div class="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <div class="flex h-12 max-w-[1680px] items-center gap-3 px-4 sm:px-5 lg:px-6">
         <button type="button" @click="sidebarOpen = true"
             class="-ml-2 rounded-md p-2 text-gray-600 hover:bg-gray-200/60 hover:text-gray-900 lg:hidden">
             <span class="sr-only">Open menu</span>
